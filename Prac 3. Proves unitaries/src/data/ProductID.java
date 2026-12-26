@@ -3,23 +3,23 @@ package data;
 import org.EmptyConstructorException;
 import org.IncorrectIDFormatException;
 
-final public class ProductId {
+final public class ProductID {
 
     private final String productID;
 
-    public ProductId(String id){
-        if(id == null){
+    public ProductID(String ID) throws  EmptyConstructorException, IncorrectIDFormatException{
+        if(ID == null){
             throw new EmptyConstructorException("No es pot passar un codi buit.");
         }
-        for(int i=0; i<id.length(); i++) {
-            if (!Character.isDigit(id.charAt(i))) {
+        for(int i=0; i<ID.length(); i++) {
+            if (!Character.isDigit(ID.charAt(i))) {
                 throw new IncorrectIDFormatException("La identificació només pot contenir nombres.");
             }
         }
-        if(id.length() != 4){
-            throw new IncorrectIDFormatException("La identificació no pot contenir més de 5 caràcters.");
+        if(ID.length() != 4){
+            throw new IncorrectIDFormatException("La identificació ha de tenir exactament 4 caràcters.");
         }
-        this.productID = id;
+        this.productID = ID;
     }
 
     public String getProductID(){return productID;}
@@ -32,7 +32,7 @@ final public class ProductId {
         if(o == null || o.getClass() != this.getClass()){
             return false;
         }
-        ProductId pID = (ProductId) o;
+        ProductID pID = (ProductID) o;
         return this.productID.equals(pID.productID);
     }
 
@@ -43,6 +43,6 @@ final public class ProductId {
 
     @Override
     public String toString(){
-        return "HealthCardID {"+"personal code='"+productID+'\''+'}';
+        return "ProductId {"+"id='"+productID+'\''+'}';
     }
 }
