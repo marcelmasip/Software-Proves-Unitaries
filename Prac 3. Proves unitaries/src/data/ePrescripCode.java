@@ -5,9 +5,9 @@ import org.IncorrectIDFormatException;
 
 final public class ePrescripCode {
 
-    private final String PrescCode;
+    private final String prescCode;
 
-    public ePrescripCode(String code){
+    public ePrescripCode(String code) throws EmptyConstructorException, IncorrectIDFormatException{
         if(code == null){
             throw new EmptyConstructorException("No es pot passar un codi buit.");
         }
@@ -17,12 +17,12 @@ final public class ePrescripCode {
             }
         }
         if(code.length() != 12){
-            throw new IncorrectIDFormatException("La identificació no pot contenir més de 5 caràcters.");
+            throw new IncorrectIDFormatException("El codi ha de tenir exactament 12 caràcters.");
         }
-        this.PrescCode = code;
+        this.prescCode = code;
     }
 
-    public String getPrescCode(){return PrescCode;}
+    public String getPrescCode(){return prescCode;}
 
     @Override
     public boolean equals(Object o){
@@ -33,16 +33,16 @@ final public class ePrescripCode {
             return false;
         }
         ePrescripCode ePC = (ePrescripCode) o;
-        return this.PrescCode.equals(ePC.PrescCode);
+        return this.prescCode.equals(ePC.prescCode);
     }
 
     @Override
     public int hashCode(){
-        return PrescCode.hashCode();
+        return prescCode.hashCode();
     }
 
     @Override
     public String toString(){
-        return "HealthCardID {"+"personal code='"+PrescCode+'\''+'}';
+        return "ePrescripCode {"+"prescription code='"+ prescCode +'\''+'}';
     }
 }

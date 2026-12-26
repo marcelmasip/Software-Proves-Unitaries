@@ -2,14 +2,40 @@ package data;
 
 import org.EmptyConstructorException;
 
+import java.util.Arrays;
+
 final public class DigitalSignature {
 
-    private byte[] signature;
+    private final byte[] signature;
 
     public DigitalSignature(byte[] sig){
         if (sig == null){throw new EmptyConstructorException("No es pot passar una firma buida");}
         this.signature = sig;
     }
 
+    public byte[] getSignature() {
+        return signature;
+    }
 
+    @Override
+    public boolean equals(Object o){
+        if(this == o){
+            return true;
+        }
+        if(o == null || o.getClass() != this.getClass()){
+            return false;
+        }
+        DigitalSignature otherSign = (DigitalSignature) o;
+        return Arrays.equals(signature, otherSign.signature);
+    }
+
+    @Override
+    public int hashCode(){
+        return signature.hashCode();
+    }
+
+    @Override
+    public String toString(){
+        return "DigitalSignature {"+"signature='"+Arrays.toString(signature)+'\''+'}';
+    }
 }

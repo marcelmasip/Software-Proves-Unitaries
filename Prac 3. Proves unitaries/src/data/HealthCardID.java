@@ -2,10 +2,10 @@ package data;
 
 import org.*;
 
-final public class HealthCardId {
+final public class HealthCardID {
     private final String personalID;
 
-    public HealthCardId(String code){
+    public HealthCardID(String code) throws EmptyConstructorException, IncorrectIDFormatException{
         if(code == null){
             throw new EmptyConstructorException("No es pot passar un codi buit.");
         }
@@ -14,8 +14,8 @@ final public class HealthCardId {
                 throw new IncorrectIDFormatException("La identificació no pot contenir caràcters especials.");
             }
         }
-        if(code.length() != 10){
-            throw new IncorrectIDFormatException("La identificació no pot contenir més de 5 caràcters.");
+        if(code.length() != 16){
+            throw new IncorrectIDFormatException("La identificació ha de tenir exactament 16 caràcters.");
         }
 
         this.personalID = code;
@@ -33,7 +33,7 @@ final public class HealthCardId {
         if(o == null || o.getClass() != this.getClass()){
             return false;
         }
-        HealthCardId hcardID = (HealthCardId) o;
+        HealthCardID hcardID = (HealthCardID) o;
         return personalID.equals(hcardID.personalID);
     }
 
