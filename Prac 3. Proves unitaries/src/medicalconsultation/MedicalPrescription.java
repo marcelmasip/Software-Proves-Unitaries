@@ -13,9 +13,21 @@ public class MedicalPrescription {      // A class that represents medical presc
     private DigitalSignature eSign;     // the eSignature of the doctor
 
     // Its components, that is, the set of medical prescription lines
-    public record PrescriptionLine(List<String> instructions, int quantity) {}
+    private static class PrescriptionLine{                  // Prescription line that contains the takingGuidelines (dMoment,duration,posology and instructions) and quantity
+        private TakingGuideline takingGuideline;
+        private int quantity;
 
-    private Map<ProductID, PrescriptionLine> prescriptionLines = new HashMap<>();
+        public PrescriptionLine (TakingGuideline takingGuideline, int quantity){
+            this.takingGuideline = takingGuideline;
+            this.quantity = quantity;
+        }
+
+        public TakingGuideline getTakingGuideline(){
+            return takingGuideline;
+        }
+    }
+
+    private Map<ProductID, PrescriptionLine> prescriptionLines = new HashMap<>();               // Prescriptions Lines map that contains all the prescriptions lines.
 
     public MedicalPrescription (HealthCardID cip, int mSHn, String ill) throws IncorrectParametersException {
         if (cip == null){
@@ -26,6 +38,7 @@ public class MedicalPrescription {      // A class that represents medical presc
             throw new IncorrectParametersException("ILLNESS can not be null");
         }
 
+        // inicialize
         this.cip = cip;
         this.membShipNumb = mSHn;
         this.illness = ill;
@@ -37,15 +50,92 @@ public class MedicalPrescription {      // A class that represents medical presc
 
     // Makes some inicialization
     public void addLine(ProductID prodID, String[] instruct, int qt) throws ProductAlreadyInPrescriptionException, IncorrectTakingGuidelinesException {
-        for (int i = 0; i < instruct.length; i++){
-            prescriptionLines.put(prodID,new PrescriptionLine(instruct[i],qt));
+        if (prodID == null){
+            throw new IncorrectParametersException ("The PRODUCT ID can not be NULL");
+        } else if (instruct == null){
+            throw new IncorrectParametersException ("The INSTRUCTIONS can not be NULL");
+        } else if (qt <= 0){
+            throw new IncorrectParametersException ("The QUANTITY can not be NULL");
         }
-    }
-    public void modifyDoseInLine(ProductID prodID, float newDose)
-            throws ProductNotInPrescriptionException { . . . }
-    public void removeLine(ProductID prodID)
-            throws ProductNotInPrescriptionException { . . . }
 
+        if (prescriptionLines.containsKey(prodID)) {
+            throw new ProductAlreadyInPrescriptionException("The PRODUCT ID is already on the prescription");
+        }
+
+        TakingGuideline guideline = new TakingGuideline(
+                dayMoment.valueOf(instruct[0]),         // dMoment
+                Float.parseFloat(instruct[1]),          // duration
+                Float.parseFloat(instruct[2]),          // dose
+                Float.parseFloat(instruct[3]),          // freq
+                FqUnit.valueOf(instruct[4]),            // freqUnit
+                instruct[5]                             // instructions
+        );
+
+        PrescriptionLine line = new PrescriptionLine(guideline, qt);        // prescription line contains the guideline + quantity
+        prescriptionLines.put(prodID, line);                                // add the new prescription line to the prescription
+    }
+
+    public void modifyDoseInLine(ProductID prodID, float newDose) throws ProductNotInPrescriptionException {
+        PrescriptionLine line = prescriptionLines.get(prodID);
+        if (line == null){
+            throw new ProductNotInPrescriptionException("The PRODUCUT ID is NOT on the prescription");
+        }
+        line.getTakingGuideline().getPosology().setDose(newDose);
+    }
+    public void removeLine(ProductID prodID) throws ProductNotInPrescriptionException {
+        PrescriptionLine line = prescriptionLines.get(prodID);
+        if (line == null){
+            throw new ProductNotInPrescriptionException("The PRODUCUT ID is NOT on the prescription");
+        }
+        prescriptionLines.remove(prodID);
+    }
 
     // the getters and setters for some of the class members
+    public int getMembShipNumb() {
+        return membShipNumb;
+    }
+
+    public String getIllness() {
+        return illness;
+    }
+
+    public ePrescripCode getPrescCode() {
+        return prescCode;
+    }
+
+    public void setPrescCode(ePrescripCode prescCode) {
+        this.prescCode = prescCode;
+    }
+
+    public Date getPrescDate() {
+        return prescDate;
+    }
+
+    public void setPrescDate(Date prescDate) {
+        this.prescDate = prescDate;
+    }
+
+    public Date getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
+    }
+
+    public DigitalSignature geteSign() {
+        return eSign;
+    }
+
+    public void seteSign(DigitalSignature eSign) {
+        this.eSign = eSign;
+    }
+
+    public Map<ProductID, PrescriptionLine> getPrescriptionLines() {
+        return prescriptionLines;
+    }
+
+    public void setPrescriptionLines(Map<ProductID, PrescriptionLine> prescriptionLines) {
+        this.prescriptionLines = prescriptionLines;
+    }
 }
