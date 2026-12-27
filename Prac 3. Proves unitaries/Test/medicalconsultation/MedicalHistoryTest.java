@@ -1,4 +1,3 @@
-
 package medicalconsultation;
 
 import data.HealthCardID;
