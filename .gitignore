@@ -2,6 +2,9 @@
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+Prac 3. Proves unitaries/.idea
+.idea/
+*.iml
 
 ### Eclipse ###
 .apt_generated
@@ -27,3 +30,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Compiled Java files ###
+*.class

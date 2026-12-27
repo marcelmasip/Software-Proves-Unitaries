@@ -1,7 +1,7 @@
 package medicalconsultation;
 
 import data.HealthCardID;
-import org.IncorrectParametersException;
+import org.*;
 
 public class MedicalHistory {           // A class that represents a medical history
     private final HealthCardID cip;     // the CIP of the patient
@@ -39,6 +39,7 @@ public class MedicalHistory {           // A class that represents a medical his
     }
 
     // the getters
+
     public int getMembShipNumb() {
         return membShipNumb;
     }

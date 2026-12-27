@@ -1,6 +1,6 @@
 package org;
 
-public class BadMedicalAppointmentException extends RuntimeException {
+public class BadMedicalAppointmentException extends Exception {
     public BadMedicalAppointmentException(String message) {
         super(message);
     }

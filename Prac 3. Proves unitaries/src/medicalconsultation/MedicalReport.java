@@ -2,8 +2,7 @@ package medicalconsultation;
 
 import data.HealthCardID;
 import org.IncorrectParametersException;
-
-import java.awt.*;
+import java.awt.Graphics;
 
 public class MedicalReport {                // A class that represents a medical report
     private final HealthCardID cip;         // the healthcard ID of the patient
@@ -20,7 +19,7 @@ public class MedicalReport {                // A class that represents a medical
         } else if (mSHn <= 0){
             throw new IncorrectParametersException("Invalid membership number");
         } else if (ill == null || ill.isBlank()){
-            throw new IncorrectParametersException ("CIP can not be NULL");
+            throw new IncorrectParametersException ("Illness can not be NULL");
         }
 
         this.cip = cip;

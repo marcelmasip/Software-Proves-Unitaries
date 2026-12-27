@@ -1,6 +1,6 @@
 package org;
 
-public class IncorrectMedicalPrescriptionException extends RuntimeException {
+public class IncorrectMedicalPrescriptionException extends Exception {
     public IncorrectMedicalPrescriptionException(String message) {
         super(message);
     }
