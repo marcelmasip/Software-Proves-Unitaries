@@ -6,6 +6,7 @@ public class MedicalHistory {           // A class that represents a medical his
     private final HealthCardID cip;     // the CIP of the patient
     private int membShipNumb;           // the membership number of the family doctor
     private String history;             // the diverse annotations in the patient’s HCE
+    private MedicalReport lastMedicalReport;
 
     public MedicalHistory (HealthCardID cip, int memberShipNum) throws IncorrectParametersException {
         if (cip == null){
@@ -47,5 +48,13 @@ public class MedicalHistory {           // A class that represents a medical his
 
     public HealthCardID getCip() {
         return cip;
+    }
+
+    public MedicalReport getLastMedicalReport() {
+        return lastMedicalReport;
+    }
+
+    public void setLastMedicalReport(MedicalReport lastMedicalReport) {
+        this.lastMedicalReport = lastMedicalReport;
     }
 }
