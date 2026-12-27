@@ -1,5 +1,7 @@
 package medicalconsultation;
 
+import data.HealthCardID;
+
 public class MedicalHistory {           // A class that represents a medical history
     private final HealthCardID cip;     // the CIP of the patient
     private int membShipNumb;           // the membership number of the family doctor
@@ -35,7 +37,6 @@ public class MedicalHistory {           // A class that represents a medical his
     }
 
     // the getters
-
     public int getMembShipNumb() {
         return membShipNumb;
     }
