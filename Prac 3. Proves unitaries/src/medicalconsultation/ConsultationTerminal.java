@@ -1,5 +1,8 @@
 package medicalconsultation;
 
+import data.HealthCardID;
+import services.HealthNationalService;
+
 public class ConsultationTerminal {
     // Class members
     // The constructor/s
@@ -7,15 +10,27 @@ public class ConsultationTerminal {
     private HealthNationalService hns;
     private HealthCardID cip;
     private String illness;
+    private MedicalHistory medicalHistory;
+    private MedicalPrescription medicalPrescription;
+    private MedicalReport medicalReport;
+
+    public void setHns(HealthNationalService hns) {
+        this.hns = hns;
+    }
+
     public void initRevision(HealthCardID cip, String illness)
             throws ConnectException, HealthCardIDException,
             AnyCurrentPrescriptionException {
         this.cip = cip;
         this.illness = illness;
-        MedicalHistory medicalHistory = new MedicalHistory(cip,)
+        this.medicalHistory = hns.getMedicalHistory(cip);
+        this.medicalPrescription = hns.getMedicalPrescription(cip, illness);
     }
 
-    public void getLastDiagnTest(){ . . . } throws MedicalReportCorruptedException;
+    public void getLastDiagnTest() throws MedicalReportCorruptedException {
+        if (medicalReport == null){
+
+    }
     public void enterDiagnTestAssess(String assessTest) { . . . };
 
     public void enterMedicalAssessInHistory(String assess) { . . . };
