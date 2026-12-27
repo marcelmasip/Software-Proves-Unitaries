@@ -1,6 +1,13 @@
 package medicalconsultation;
 
-import java.util.List;
+import data.DigitalSignature;
+import data.HealthCardID;
+import data.ProductID;
+import data.ePrescripCode;
+import org.IncorrectParametersException;
+
+import java.util.Date;
+import java.util.HashMap;
 import java.util.Map;
 
 public class MedicalPrescription {      // A class that represents medical prescription

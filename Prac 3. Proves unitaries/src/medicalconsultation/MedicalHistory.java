@@ -1,6 +1,7 @@
 package medicalconsultation;
 
 import data.HealthCardID;
+import org.IncorrectParametersException;
 
 public class MedicalHistory {           // A class that represents a medical history
     private final HealthCardID cip;     // the CIP of the patient

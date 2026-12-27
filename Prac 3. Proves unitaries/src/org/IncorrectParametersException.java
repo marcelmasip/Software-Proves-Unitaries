@@ -1,4 +1,4 @@
-package medicalconsultation;
+package org;
 
 public class IncorrectParametersException extends RuntimeException {
     public IncorrectParametersException(String message) {

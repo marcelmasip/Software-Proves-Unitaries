@@ -1,5 +1,10 @@
 package medicalconsultation;
 
+import data.HealthCardID;
+import org.IncorrectParametersException;
+
+import java.awt.*;
+
 public class MedicalReport {                // A class that represents a medical report
     private final HealthCardID cip;         // the healthcard ID of the patient
     private String nameTech;                // The name of the technician who realize the test
