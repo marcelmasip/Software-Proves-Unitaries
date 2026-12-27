@@ -2,7 +2,7 @@ package services.dobles;
 
 import data.HealthCardID;
 import org.AnyCurrentPrescriptionException;
-import org.IncorrectParametersException
+import org.IncorrectParametersException;
 import services.HealthNationalService;
 import medicalconsultation.MedicalHistory;
 import medicalconsultation.MedicalPrescription;
