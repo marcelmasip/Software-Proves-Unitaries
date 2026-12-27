@@ -3,12 +3,13 @@ package medicalconsultation;
 import data.DigitalSignature;
 import data.HealthCardID;
 import data.ProductID;
-import exceptions.*;
+import org.*;
 import java.net.ConnectException;
 import java.time.LocalTime;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
+
 import services.HealthNationalService;
 import services.MedicalAppointmentsScheduling;
 
@@ -63,10 +64,9 @@ public void initRevision(HealthCardID cip, String illness)
     resetProgress();
     editingHistory = true;
 
-
 }
 public void getLastDiagnTest()
-throws MedicalReportCorruptedException, ProceduralException{
+throws MedicalReportCorruptedException, ProceduralException {
     if (!editingHistory) {
         throw new ProceduralException(
                 "The medical history is not open for editing.");
@@ -82,7 +82,7 @@ throws MedicalReportCorruptedException, ProceduralException{
     System.out.println(lastReport);
 }
 
-public void enterDiagnTestAssess(String assessTest) throws ProceduralException{
+public void enterDiagnTestAssess(String assessTest) throws ProceduralException {
     if (!editingHistory) {
         throw new ProceduralException(
                 "The medical history is not open for editing.");
@@ -96,7 +96,7 @@ public void enterDiagnTestAssess(String assessTest) throws ProceduralException{
     medicalHistory.addMedicalHistoryAnnotations(assessTest);
 }
 
-public void enterMedicalAssessInHistory(String assess) throws ProceduralException{
+public void enterMedicalAssessInHistory(String assess) throws ProceduralException {
     if (!editingHistory) {
         throw new ProceduralException(
                 "The medical history is not open for editing.");
@@ -112,7 +112,7 @@ public void initMedicalPrescriptionEdition() {
 
 public void enterMedicineWithGuidelines(ProductID prodID, String[] instruct,
                                         int qt) throws ProductAlreadyInPrescriptionException,
-        IncorrectTakingGuidelinesException, ProceduralException {
+        IncorrectTakingGuidelinesException, IncorrectParametersException, ProceduralException {
 
     requireEditablePrescription();
     createMedPrescriptionLine(prodID, instruct, qt);
@@ -131,7 +131,7 @@ public void removeLine(ProductID prodID) throws
 
     requireEditablePrescription();
 
-    if (!medicalPrescription.containsProduct(prodID)) {
+    if (!medicalPrescription.getPrescriptionLines().containsKey(prodID)) {
         throw new ProductNotInPrescriptionException(
                 "The product is not included in the medical prescription.");
     }
@@ -196,7 +196,7 @@ public void stampeeSignature()throws eSignatureException, ProceduralException {
                 "The doctor's digital signature is missing.");
     }
 
-    medicalPrescription.setESign(doctorSignature);
+    medicalPrescription.seteSign(doctorSignature);
 
     prescriptionSigned = true;
 }
@@ -222,7 +222,7 @@ public MedicalPrescription sendHistoryAndPrescription()
     return medicalPrescription;
 }
 
-public void accessMedicalScheduling()throws ConnectException, ProceduralException{
+public void accessMedicalScheduling()throws ConnectException, ProceduralException {
     if(!prescriptionEdited || !prescriptionValidated || revisionScheduled ){
         throw new ProceduralException("Cannot access medical scheduling");
     }
@@ -233,7 +233,7 @@ public void accessMedicalScheduling()throws ConnectException, ProceduralExceptio
 public void setNextRevision(Date d, LocalTime h, int mSHn,
                             HealthCardID cip, String ill)
         throws ConnectException,
-        BadMedicalAppointmentException, ProceduralException{
+        BadMedicalAppointmentException, ProceduralException {
     if(!prescriptionEdited || !schedulingAccessed || revisionScheduled){
         throw new ProceduralException("Cannot set next revision");
     }
@@ -256,7 +256,7 @@ public void finishRevision() {
 private void createMedPrescriptionLine(ProductID prodID,
                                        String[] instruct, int qt)
         throws ProductAlreadyInPrescriptionException,
-        IncorrectTakingGuidelinesException {
+        IncorrectTakingGuidelinesException, IncorrectParametersException {
 
         medicalPrescription.addLine(prodID, instruct, qt);
 

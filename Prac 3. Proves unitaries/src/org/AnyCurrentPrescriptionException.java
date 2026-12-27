@@ -1,7 +1,8 @@
 package org;
 
-public class AnyCurrentPrescriptionException extends RuntimeException {
+public class AnyCurrentPrescriptionException extends Exception {
     public AnyCurrentPrescriptionException(String message) {
         super(message);
     }
+
 }

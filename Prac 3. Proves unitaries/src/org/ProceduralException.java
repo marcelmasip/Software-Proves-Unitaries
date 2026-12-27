@@ -1,6 +1,6 @@
-package exceptions;
+package org;
 
-public class ProceduralException extends RuntimeException{
+public class ProceduralException extends Exception{
     public ProceduralException(String message) {
         super(message);
     }

@@ -1,4 +1,4 @@
-package exceptions;
+package org;
 
 public class IncorrectEndingDateException extends Exception{
 

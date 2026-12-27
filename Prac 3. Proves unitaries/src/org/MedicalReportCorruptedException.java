@@ -1,7 +1,6 @@
-package exceptions;
+package org;
 
 public class MedicalReportCorruptedException extends Exception {
-
     public MedicalReportCorruptedException(String message){
         super(message);
     }
