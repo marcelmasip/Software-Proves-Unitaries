@@ -1,13 +1,21 @@
-package services;
+package services.dobles;
 
 import data.HealthCardID;
 import org.AnyCurrentPrescriptionException;
+import org.IncorrectParametersException
+import services.HealthNationalService;
+import medicalconsultation.MedicalHistory;
+import medicalconsultation.MedicalPrescription;
 
-public class SNSNoPrescription implements HealthNationalService{
+public class SNSNoPrescription implements HealthNationalService {
 
     @Override
     public MedicalHistory getMedicalHistory(HealthCardID cip){
-        return new MedicalHistory(cip, 1234);
+        try {
+            return new MedicalHistory(cip, 1234);
+        } catch(IncorrectParametersException e) {
+            throw new AssertionError(e);
+        }
     }
 
     @Override
@@ -16,7 +24,7 @@ public class SNSNoPrescription implements HealthNationalService{
     }
 
     @Override
-    public MedicalPrescription sendHistoryAndPrescription(HealthCardID cip, History hce, String illness, MedicalPrescription mPresc){
+    public MedicalPrescription sendHistoryAndPrescription(HealthCardID cip, MedicalHistory hce, String illness, MedicalPrescription mPresc){
         return mPresc;
     }
 

@@ -1,10 +1,12 @@
-package services;
+package services.dobles;
 
 import data.HealthCardID;
-
+import services.HealthNationalService;
+import medicalconsultation.MedicalHistory;
+import medicalconsultation.MedicalPrescription;
 import java.net.ConnectException;
 
-public class SNSConnectionFails implements HealthNationalService{
+public class SNSConnectionFails implements HealthNationalService {
     @Override
     public MedicalHistory getMedicalHistory(HealthCardID cip) throws ConnectException {
         throw new ConnectException("Error de connexió.");
@@ -16,7 +18,7 @@ public class SNSConnectionFails implements HealthNationalService{
     }
 
     @Override
-    public MedicalPrescription sendHistoryAndPrescription(HealthCardID cip, History hce, String illness, MedicalPrescription mPresc) throws ConnectException{
+    public MedicalPrescription sendHistoryAndPrescription(HealthCardID cip, MedicalHistory hce, String illness, MedicalPrescription mPresc) throws ConnectException{
         throw new ConnectException("Error de connexió.");
     }
 

@@ -1,6 +1,7 @@
 package data;
 
-import org.*;
+import org.EmptyConstructorException;
+import org.IncorrectIDFormatException;
 
 final public class HealthCardID {
     private final String personalID;

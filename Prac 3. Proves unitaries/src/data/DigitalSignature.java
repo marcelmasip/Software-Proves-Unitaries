@@ -8,13 +8,13 @@ final public class DigitalSignature {
 
     private final byte[] signature;
 
-    public DigitalSignature(byte[] sig){
+    public DigitalSignature(byte[] sig) throws EmptyConstructorException{
         if (sig == null){throw new EmptyConstructorException("No es pot passar una firma buida");}
-        this.signature = sig;
+        this.signature = sig.clone();
     }
 
     public byte[] getSignature() {
-        return signature;
+        return signature.clone();
     }
 
     @Override
@@ -31,7 +31,7 @@ final public class DigitalSignature {
 
     @Override
     public int hashCode(){
-        return signature.hashCode();
+        return Arrays.hashCode(signature);
     }
 
     @Override

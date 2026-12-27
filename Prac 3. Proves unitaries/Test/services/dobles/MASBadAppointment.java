@@ -1,14 +1,15 @@
-package services;
+package services.dobles;
 
 import data.HealthCardID;
 import org.BadMedicalAppointmentException;
+import services.MedicalAppointmentsScheduling;
 
 import java.net.ConnectException;
 import java.time.Instant;
 import java.time.LocalTime;
 import java.util.Date;
 
-public class MASBadAppointment implements MedicalAppointmentsScheduling{
+public class MASBadAppointment implements MedicalAppointmentsScheduling {
 
     private Date dataActual = Date.from(Instant.now());
 
